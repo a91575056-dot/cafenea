@@ -1,25 +1,35 @@
-﻿import { Coffee } from "lucide-react";
-
-type LogoMarkProps = {
+﻿type LogoMarkProps = {
   compact?: boolean;
 };
 
 export function LogoMark({ compact = false }: LogoMarkProps) {
   return (
-    <div className="inline-flex items-center gap-2">
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[color:var(--border)] bg-[color:var(--glass)] shadow-[var(--soft-shadow)] backdrop-blur-xl">
-        <Coffee className="h-4 w-4 text-[color:var(--accent)]" aria-hidden />
+    <span className="inline-flex items-center gap-2.5 leading-none">
+      <svg viewBox="0 0 24 24" className="h-5 w-5 text-[color:var(--accent)]" aria-hidden>
+        <path
+          d="M12 3c3.8 0 7 3.13 7 7s-3.2 11-7 11-7-7.13-7-11 3.2-7 7-7Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+        />
+        <path
+          d="M11 5.5c2.4 2.3 2.4 10.7 0 13"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <span className="font-display text-[1.35rem] tracking-[0.01em] text-[color:var(--text-strong)]">
+        Veloura
       </span>
-      <div className="leading-none">
-        <p className="font-display text-[1.3rem] tracking-wide text-[color:var(--text-strong)]">
-          Veloura
-        </p>
-        {!compact ? (
-          <p className="mt-1 text-[0.6rem] uppercase tracking-[0.26em] text-[color:var(--text-soft)]">
-            Coffee House
-          </p>
-        ) : null}
-      </div>
-    </div>
+
+      {!compact ? (
+        <span className="text-[0.58rem] uppercase tracking-[0.2em] text-[color:var(--text-soft)]">
+          Coffee House
+        </span>
+      ) : null}
+    </span>
   );
 }

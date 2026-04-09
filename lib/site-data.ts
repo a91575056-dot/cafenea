@@ -1,6 +1,8 @@
 ﻿export type NavigationLink = {
   id: string;
   label: string;
+  description: string;
+  cue: string;
 };
 
 export type MenuItem = {
@@ -8,6 +10,9 @@ export type MenuItem = {
   description: string;
   price: string;
   image: string;
+  badge?: string;
+  notes?: string[];
+  pairing?: string;
 };
 
 export type MenuCategory = {
@@ -28,12 +33,42 @@ export type Testimonial = {
 };
 
 export const navLinks: NavigationLink[] = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "menu", label: "Menu" },
-  { id: "gallery", label: "Gallery" },
-  { id: "testimonials", label: "Reviews" },
-  { id: "visit", label: "Visit" },
+  {
+    id: "hero",
+    label: "Home",
+    description: "Landing experience with brand intro and primary call to actions.",
+    cue: "Start here",
+  },
+  {
+    id: "about",
+    label: "About",
+    description: "Story, atmosphere, and the artisan DNA behind Veloura Coffee House.",
+    cue: "Brand story",
+  },
+  {
+    id: "menu",
+    label: "Menu",
+    description: "Espresso, signature drinks, and pastries curated for daily rituals.",
+    cue: "Best sellers",
+  },
+  {
+    id: "gallery",
+    label: "Gallery",
+    description: "Swipeable visual moments from the bar, cafe interior, and pastries.",
+    cue: "Visual mood",
+  },
+  {
+    id: "testimonials",
+    label: "Reviews",
+    description: "Realistic voices from Berlin professionals, creatives, and regulars.",
+    cue: "Social proof",
+  },
+  {
+    id: "visit",
+    label: "Visit",
+    description: "Location, map, opening hours, and contact details for quick planning.",
+    cue: "Plan your visit",
+  },
 ];
 
 export const menuCategories: MenuCategory[] = [
@@ -46,6 +81,9 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 3.40",
         image:
           "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+        badge: "Classic",
+        notes: ["Single Origin", "Chocolate finish"],
+        pairing: "Best with butter croissant",
       },
       {
         name: "Cortado 74",
@@ -53,6 +91,27 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 4.20",
         image:
           "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+        badge: "Most Ordered",
+        notes: ["Silky microfoam", "Low acidity"],
+        pairing: "Pairs with pistachio roll",
+      },
+      {
+        name: "Flat White Atelier",
+        description: "Double ristretto, velvety milk, and toasted hazelnut aroma.",
+        price: "EUR 4.90",
+        image:
+          "https://images.unsplash.com/photo-1494314671902-399b18174975?auto=format&fit=crop&w=900&q=80",
+        notes: ["Double shot", "Velvet texture"],
+        pairing: "Great with almond financier",
+      },
+      {
+        name: "Aeropress Noir",
+        description: "Clean body and floral top notes, brewed to order in small batch.",
+        price: "EUR 5.10",
+        image:
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+        notes: ["Filter profile", "Bright finish"],
+        pairing: "Perfect with lemon tart",
       },
     ],
   },
@@ -65,6 +124,9 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 5.80",
         image:
           "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=80",
+        badge: "Signature",
+        notes: ["Oat milk", "Smoked salt"],
+        pairing: "Recommended with cinnamon bun",
       },
       {
         name: "Veloura Tonka Cold Brew",
@@ -72,6 +134,27 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 6.20",
         image:
           "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+        badge: "Barista Choice",
+        notes: ["18h extraction", "Citrus twist"],
+        pairing: "Try with almond croissant",
+      },
+      {
+        name: "Rose Cardamom Mocha",
+        description: "Dark chocolate base, rose essence, cardamom foam finish.",
+        price: "EUR 6.60",
+        image:
+          "https://images.unsplash.com/photo-1509785307050-d4066910ec1e?auto=format&fit=crop&w=900&q=80",
+        notes: ["Seasonal blend", "Floral aroma"],
+        pairing: "Pairs with orange cake",
+      },
+      {
+        name: "Cascara Tonic",
+        description: "Sparkling cascara infusion with orange peel and espresso float.",
+        price: "EUR 5.90",
+        image:
+          "https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80",
+        notes: ["Refreshing", "Light caffeine"],
+        pairing: "Ideal with berry tart",
       },
     ],
   },
@@ -84,6 +167,9 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 4.50",
         image:
           "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80",
+        badge: "Fresh Baked",
+        notes: ["All-butter", "Daily bake"],
+        pairing: "Best with Velvet Espresso",
       },
       {
         name: "Pistachio Cardamom Roll",
@@ -91,6 +177,27 @@ export const menuCategories: MenuCategory[] = [
         price: "EUR 4.90",
         image:
           "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80",
+        badge: "House Favorite",
+        notes: ["Soft brioche", "Pistachio praline"],
+        pairing: "Great with Cortado 74",
+      },
+      {
+        name: "Burnt Vanilla Cheesecake",
+        description: "Caramelized top, creamy center, and subtle tonka bean aroma.",
+        price: "EUR 5.40",
+        image:
+          "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80",
+        notes: ["Creamy texture", "Light vanilla"],
+        pairing: "Pairs with Aeropress Noir",
+      },
+      {
+        name: "Miso Caramel Cookie",
+        description: "Soft center cookie with sea salt flakes and white miso caramel.",
+        price: "EUR 3.90",
+        image:
+          "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80",
+        notes: ["Salted caramel", "Chewy center"],
+        pairing: "Perfect with Flat White",
       },
     ],
   },
